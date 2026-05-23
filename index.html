@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualang Teks: Misi Rahasia Kelas 5</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;800&display=swap');
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f0fdf4; /* Light green background */
+            background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23dcfce7" fill-opacity="0.4"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');
+        }
+
+        h1, h2, h3, .title-font {
+            font-family: 'Fredoka One', cursive;
+        }
+
+        /* Animasi mengambang untuk elemen dekoratif */
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Animasi pop untuk tombol */
+        .pop-on-hover:hover {
+            transform: scale(1.05);
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .hidden-section {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .visible-section {
+            display: block;
+            opacity: 1;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Styling Kartu Materi yang penuh warna */
+        .card-materi-1 { background: linear-gradient(135deg, #fde047 0%, #facc15 100%); } /* Yellow */
+        .card-materi-2 { background: linear-gradient(135deg, #67e8f9 0%, #06b6d4 100%); color: white; } /* Cyan */
+        .card-materi-3 { background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%); color: white; } /* Purple */
+
+        .quiz-option {
+            transition: all 0.2s;
+        }
+        .quiz-option:hover {
+            background-color: #f3f4f6;
+            border-color: #3b82f6;
+            cursor: pointer;
+        }
+        .quiz-option.selected {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+        }
+        .quiz-option.correct {
+            background-color: #dcfce7;
+            border-color: #22c55e;
+            color: #166534;
+        }
+        .quiz-option.wrong {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-gray-800 pb-10">
+
+    <header class="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="text-3xl float">📚</span>
+                <h1 class="text-2xl text-blue-600">Petualang Teks</h1>
+            </div>
+            <nav>
+                <ul class="flex gap-4 font-bold text-gray-600">
+                    <li><a href="#" onclick="showSection('beranda')" class="hover:text-blue-500 transition">Mulai</a></li>
+                    <li><a href="#" onclick="showSection('materi')" class="hover:text-blue-500 transition">Belajar</a></li>
+                    <li><a href="#" onclick="showSection('kuis')" class="hover:text-blue-500 transition bg-yellow-400 text-yellow-900 px-3 py-1 rounded-full pop-on-hover">Misi Kuis!</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 mt-8">
+
+        <section id="beranda" class="visible-section text-center">
+            <div class="bg-white rounded-3xl p-8 shadow-xl border-4 border-blue-200 relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-20">
+                    <svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                </div>
+                
+                <h2 class="text-4xl md:text-5xl text-blue-700 mb-4 title-font">Halo, Detektif Cilik! 🕵️‍♂️🕵️‍♀️</h2>
+                <p class="text-xl mb-6 text-gray-600">Selamat datang di Markas Petualang Teks. Hari ini, kita punya misi rahasia yang sangat penting.</p>
+                
+                <div class="flex justify-center mb-8">
+                    <img src="https://placehold.co/400x300/e0f2fe/0284c7?text=Misi:+Menjadi+Ahli+Teks!" alt="Ilustrasi Misi" class="rounded-xl shadow-md border-4 border-white float" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgNDAwIDMwMCI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0iI2UwZjJmZSIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiMwMjg0YzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPk1pc2k6IE1lbmphZGkgQWhsaSBUZWtzITwvdGV4dD48L3N2Zz4='">
+                </div>
+
+                <p class="text-lg mb-8 max-w-2xl mx-auto">
+                    Di kelas 5 ini, kita akan belajar tiga kekuatan super: <br>
+                    <span class="font-bold text-yellow-600">1. Menemukan rahasia dari sebuah cerita (Informasi).</span><br>
+                    <span class="font-bold text-cyan-600">2. Mencari ide utama sang penulis (Ide Pokok & Pendukung).</span><br>
+                    <span class="font-bold text-purple-600">3. Membuat cerita pendek versimu sendiri (Ringkasan).</span>
+                </p>
+
+                <button onclick="showSection('materi')" class="bg-green-500 hover:bg-green-600 text-white text-2xl font-bold py-4 px-10 rounded-full shadow-lg pop-on-hover border-b-4 border-green-700 transition-all">
+                    Mulai Belajar Kekuatan Super! 🚀
+                </button>
+            </div>
+        </section>
+
+        <section id="materi" class="hidden-section">
+            <h2 class="text-4xl text-center text-blue-800 mb-8 title-font">Ruang Pelatihan Detektif 🧠</h2>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Materi 1: Menganalisis Informasi -->
+                <div class="card-materi-1 rounded-3xl p-6 shadow-lg transform hover:-translate-y-2 transition duration-300">
+                    <div class="text-5xl mb-4 text-center">🔍</div>
+                    <h3 class="text-2xl text-yellow-900 mb-3 text-center">Kekuatan 1:<br>Mencari Info</h3>
+                    <p class="text-yellow-900 font-medium mb-4">Bagaimana cara menjadi pendengar/pembaca yang baik?</p>
+                    <ul class="space-y-2 text-yellow-900 text-sm">
+                        <li class="flex gap-2"><span>1️⃣</span> <b>Fokus:</b> Baca atau dengarkan teks dengan tenang.</li>
+                        <li class="flex gap-2"><span>2️⃣</span> <b>Gunakan 5W1H:</b> Tanya pada dirimu: Apa? Siapa? Kapan? Di mana? Mengapa? Bagaimana?</li>
+                        <li class="flex gap-2"><span>3️⃣</span> <b>Catat:</b> Tulis hal-hal yang menurutmu penting atau aneh.</li>
+                    </ul>
+                </div>
+
+                <!-- Materi 2: Ide Pokok dan Pendukung -->
+                <div class="card-materi-2 rounded-3xl p-6 shadow-lg transform hover:-translate-y-2 transition duration-300">
+                    <div class="text-5xl mb-4 text-center">🌳</div>
+                    <h3 class="text-2xl text-white mb-3 text-center">Kekuatan 2:<br>Ide Pokok</h3>
+                    <p class="font-medium mb-4">Bayangkan sebuah Pohon.</p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="bg-white/20 p-2 rounded-lg">
+                            🌟 <b>Ide Pokok (Batang Pohon):</b> Topik utama. Gagasan paling penting dalam satu paragraf. Biasanya ada di awal, akhir, atau awal-akhir paragraf.
+                        </li>
+                        <li class="bg-white/20 p-2 rounded-lg mt-2">
+                            🍃 <b>Ide Pendukung (Daun & Ranting):</b> Kalimat yang menjelaskan, memberi contoh, atau merinci si Ide Pokok.
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Materi 3: Membuat Ringkasan -->
+                <div class="card-materi-3 rounded-3xl p-6 shadow-lg transform hover:-translate-y-2 transition duration-300">
+                    <div class="text-5xl mb-4 text-center">📝</div>
+                    <h3 class="text-2xl text-white mb-3 text-center">Kekuatan 3:<br>Meringkas</h3>
+                    <p class="font-medium mb-4">Membuat cerita jadi versi mini yang padat!</p>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex gap-2"><span>1️⃣</span> Temukan semua <b>Ide Pokok</b> dari setiap paragraf.</li>
+                        <li class="flex gap-2"><span>2️⃣</span> Rangkai ide-ide pokok itu menjadi kalimat baru.</li>
+                        <li class="flex gap-2"><span>3️⃣</span> Gunakan <b>katamu sendiri</b> agar lebih mudah diingat. Jangan hanya mengkopi kalimat aslinya ya!</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-12 bg-white rounded-3xl p-6 md:p-8 shadow-xl border-2 border-dashed border-gray-300">
+                <h3 class="text-2xl text-center text-gray-700 mb-6 title-font">Langkah Pengolahan Teks ⚙️</h3>
+                
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="text-center p-4 bg-blue-50 rounded-xl w-full md:w-1/4 border border-blue-200 relative">
+                        <div class="text-3xl mb-2">👂/👀</div>
+                        <p class="font-bold text-blue-800">Dengar / Baca Teks</p>
+                        <div class="hidden md:block absolute -right-6 top-1/2 transform -translate-y-1/2 text-2xl text-gray-400">➡️</div>
+                        <div class="md:hidden text-2xl text-gray-400 my-2">⬇️</div>
+                    </div>
+
+                    <div class="text-center p-4 bg-yellow-50 rounded-xl w-full md:w-1/4 border border-yellow-200 relative">
+                        <div class="text-3xl mb-2">🔎</div>
+                        <p class="font-bold text-yellow-800">Cari 5W1H & Ide Pokok</p>
+                        <div class="hidden md:block absolute -right-6 top-1/2 transform -translate-y-1/2 text-2xl text-gray-400">➡️</div>
+                        <div class="md:hidden text-2xl text-gray-400 my-2">⬇️</div>
+                    </div>
+
+                    <div class="text-center p-4 bg-green-50 rounded-xl w-full md:w-1/4 border border-green-200 relative">
+                        <div class="text-3xl mb-2">✂️</div>
+                        <p class="font-bold text-green-800">Buang Info Gak Penting (Ide Pendukung)</p>
+                        <div class="hidden md:block absolute -right-6 top-1/2 transform -translate-y-1/2 text-2xl text-gray-400">➡️</div>
+                        <div class="md:hidden text-2xl text-gray-400 my-2">⬇️</div>
+                    </div>
+
+                    <div class="text-center p-4 bg-purple-50 rounded-xl w-full md:w-1/4 border border-purple-200">
+                        <div class="text-3xl mb-2">✨</div>
+                        <p class="font-bold text-purple-800">Tulis Ringkasanmu!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 text-center">
+                <button onclick="startQuiz()" class="bg-red-500 hover:bg-red-600 text-white text-xl font-bold py-3 px-8 rounded-full shadow-lg pop-on-hover border-b-4 border-red-700 transition-all">
+                    Saya Siap Jalankan Misi (Kuis)! 🎮
+                </button>
+            </div>
+        </section>
+
+        <section id="kuis" class="hidden-section max-w-3xl mx-auto">
+            <div class="bg-white rounded-3xl p-6 md:p-10 shadow-xl border-t-8 border-yellow-400">
+                <div id="quiz-intro" class="text-center">
+                    <h2 class="text-3xl text-gray-800 mb-4 title-font">Misi Evaluasi Detektif!</h2>
+                    <p class="text-lg text-gray-600 mb-6">Uji kekuatan supermu. Ada 10 tantangan yang harus diselesaikan. Buktikan kamu murid kelas 5 yang hebat!</p>
+                    <button onclick="renderQuestion()" class="bg-yellow-400 hover:bg-yellow-500 text-yellow-900 text-xl font-bold py-3 px-8 rounded-full shadow-md pop-on-hover transition-all">
+                        Mulai Kuis ⏱️
+                    </button>
+                </div>
+
+                <!-- Kontainer Pertanyaan Kuis -->
+                <div id="quiz-container" class="hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <span id="question-counter" class="bg-blue-100 text-blue-800 text-sm font-bold px-3 py-1 rounded-full">Soal 1/10</span>
+                        <div class="w-1/2 bg-gray-200 rounded-full h-2.5">
+                            <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full" style="width: 10%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Area Teks Bacaan (Jika ada) -->
+                    <div id="reading-text-container" class="mb-6 p-4 bg-orange-50 rounded-xl border border-orange-200 hidden">
+                        <p id="reading-text" class="text-sm md:text-base text-gray-700 italic"></p>
+                    </div>
+
+                    <h3 id="question-text" class="text-xl md:text-2xl font-bold text-gray-800 mb-6">Pertanyaan akan muncul di sini?</h3>
+                    
+                    <div id="options-container" class="space-y-3">
+                        <!-- Opsi jawaban akan di-render di sini oleh JavaScript -->
+                    </div>
+
+                    <div class="mt-8 flex justify-end">
+                        <button id="next-btn" onclick="nextQuestion()" class="hidden bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-full pop-on-hover transition-all">
+                            Selanjutnya ➡️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hasil Kuis -->
+                <div id="result-container" class="hidden text-center">
+                    <div id="result-icon" class="text-6xl mb-4 float">🏆</div>
+                    <h2 id="result-title" class="text-3xl text-blue-800 mb-2 title-font">Misi Selesai!</h2>
+                    <p class="text-xl mb-4">Skor Kamu: <span id="final-score" class="font-bold text-3xl text-green-600">0</span> / 100</p>
+                    <p id="result-message" class="text-lg text-gray-600 mb-8">Pesan hasil akan muncul di sini.</p>
+                    
+                    <div class="flex justify-center gap-4">
+                        <button onclick="showSection('materi')" class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-6 rounded-full transition-all">
+                            Belajar Lagi 📖
+                        </button>
+                        <button onclick="startQuiz()" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-6 rounded-full pop-on-hover transition-all">
+                            Main Lagi 🔄
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Data Pertanyaan Kuis
+        const quizData = [
+            {
+                text: "Harimau sumatera adalah hewan langka yang hidup di hutan hujan tropis Sumatera. Mereka terancam punah karena perburuan liar dan hilangnya tempat tinggal mereka akibat penebangan hutan. Saat ini, jumlah mereka diperkirakan hanya tersisa beberapa ratus ekor saja di alam liar.",
+                question: "Informasi apa yang BUKAN penyebab harimau sumatera terancam punah berdasarkan teks di atas?",
+                options: ["Perburuan liar", "Penebangan hutan", "Hilangnya tempat tinggal", "Kurangnya makanan di hutan"],
+                correctAnswer: 3
+            },
+            {
+                text: "Bersepeda adalah olahraga yang menyenangkan dan menyehatkan. Saat bersepeda, otot-otot kaki kita bergerak aktif sehingga menjadi lebih kuat. Selain itu, udara segar yang kita hirup saat bersepeda di pagi hari sangat baik untuk paru-paru. Bersepeda bersama teman-teman juga bisa membuat kita merasa gembira.",
+                question: "Apa ide pokok dari paragraf di atas?",
+                options: [
+                    "Otot kaki menjadi kuat saat bersepeda.",
+                    "Udara segar baik untuk paru-paru.",
+                    "Bersepeda adalah olahraga yang menyenangkan dan menyehatkan.",
+                    "Bersepeda bersama teman membuat gembira."
+                ],
+                correctAnswer: 2
+            },
+            {
+                text: "Pohon kelapa sering disebut pohon kehidupan karena hampir seluruh bagian pohonnya bisa dimanfaatkan. Daunnya bisa digunakan untuk membuat ketupat atau atap rumah. Buahnya menghasilkan air yang segar dan daging buah yang enak. Batangnya sangat kuat dan sering dijadikan bahan bangunan.",
+                question: "Kalimat 'Daunnya bisa digunakan untuk membuat ketupat atau atap rumah' disebut sebagai kalimat...",
+                options: ["Ide Pokok", "Ide Pendukung", "Kesimpulan", "Ringkasan"],
+                correctAnswer: 1
+            },
+            {
+                question: "Untuk mengetahui pokok pikiran yang ingin disampaikan oleh penulis, kita harus mencari...",
+                options: ["Judul buku", "Ide pokok paragraf", "Gambar ilustrasi", "Jumlah halaman"],
+                correctAnswer: 1
+            },
+            {
+                question: "Langkah pertama yang paling tepat sebelum membuat ringkasan dari penjelasan lisan adalah...",
+                options: [
+                    "Langsung menulis cerita baru",
+                    "Mendengarkan dengan saksama dan mencatat hal penting",
+                    "Menggambar ilustrasi tokoh",
+                    "Membaca buku lain"
+                ],
+                correctAnswer: 1
+            },
+            {
+                text: "Sampah plastik sangat berbahaya bagi lingkungan. Plastik butuh waktu ratusan tahun untuk hancur di tanah. Jika dibuang ke laut, plastik bisa termakan oleh penyu atau ikan karena disangka ubur-ubur. Oleh karena itu, kita harus mengurangi penggunaan kantong plastik mulai sekarang.",
+                question: "Pertanyaan 'Mengapa' yang jawabannya ada di teks tersebut adalah...",
+                options: [
+                    "Mengapa penyu suka makan ubur-ubur?",
+                    "Mengapa plastik butuh ratusan tahun untuk hancur?",
+                    "Mengapa sampah plastik berbahaya bagi lingkungan laut?",
+                    "Mengapa kita harus membeli tas belanja kain?"
+                ],
+                correctAnswer: 2
+            },
+            {
+                question: "Ciri-ciri sebuah ringkasan yang baik adalah...",
+                options: [
+                    "Lebih panjang dari teks aslinya",
+                    "Mengandung ide pokok dan ditulis lebih singkat dengan bahasa sendiri",
+                    "Menyalin persis kalimat dari teks asli",
+                    "Hanya berisi pendapat pribadi pembaca tanpa melihat teks asli"
+                ],
+                correctAnswer: 1
+            },
+            {
+                text: "Susu sapi mengandung kalsium yang tinggi. Kalsium sangat dibutuhkan oleh tubuh kita, terutama anak-anak. Kalsium membantu pertumbuhan tulang dan gigi agar kuat. Anak-anak yang rajin minum susu biasanya memiliki tulang yang sehat dan tidak mudah rapuh.",
+                question: "Ide pokok paragraf di atas terletak pada...",
+                options: ["Awal paragraf", "Tengah paragraf", "Akhir paragraf", "Awal dan akhir paragraf"],
+                correctAnswer: 0
+            },
+            {
+                question: "Saat mendengarkan guru menjelaskan materi di kelas, tindakan yang menunjukkan kamu sedang 'menganalisis informasi' adalah...",
+                options: [
+                    "Mencatat semua kata yang diucapkan guru tanpa terkecuali",
+                    "Menggambar di buku tulis sambil mendengarkan",
+                    "Membedakan mana informasi utama dan mana yang hanya contoh",
+                    "Mengobrol dengan teman sebangku"
+                ],
+                correctAnswer: 2
+            },
+            {
+                text: "(1) Banjir sering melanda kota-kota besar saat musim hujan. (2) Saluran air yang tersumbat sampah menjadi salah satu penyebab utamanya. (3) Selain itu, kurangnya pepohonan membuat air hujan tidak meresap ke tanah. (4) Kita harus menjaga kebersihan lingkungan agar terhindar dari bencana banjir.",
+                question: "Jika kamu membuat ringkasan, informasi yang PALING PENTING untuk dimasukkan adalah kalimat nomor...",
+                options: ["(1) dan (2)", "(2) dan (3)", "(1) dan (4)", "(3) dan (4)"],
+                correctAnswer: 2 // Menangkap ide pokok (banjir) dan kesimpulan/solusi
+            }
+        ];
+
+        // State Manajemen
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOptionIndex = null;
+        let isAnswered = false;
+
+        // Fungsi Navigasi antar Halaman
+        function showSection(sectionId) {
+            document.querySelectorAll('section').forEach(sec => {
+                sec.classList.remove('visible-section');
+                sec.classList.add('hidden-section');
+            });
+            const activeSection = document.getElementById(sectionId);
+            activeSection.classList.remove('hidden-section');
+            activeSection.classList.add('visible-section');
+            window.scrollTo(0, 0);
+
+            if (sectionId === 'kuis' && document.getElementById('quiz-intro').style.display !== 'none') {
+                 document.getElementById('quiz-intro').style.display = 'block';
+                 document.getElementById('quiz-container').style.display = 'none';
+                 document.getElementById('result-container').style.display = 'none';
+            }
+        }
+
+        // Fungsi Memulai Kuis
+        function startQuiz() {
+            showSection('kuis');
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById('quiz-intro').style.display = 'none';
+            document.getElementById('result-container').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+            renderQuestion();
+        }
+
+        // Fungsi Menampilkan Pertanyaan Saat Ini
+        function renderQuestion() {
+            isAnswered = false;
+            selectedOptionIndex = null;
+            document.getElementById('next-btn').classList.add('hidden');
+            
+            const currentQ = quizData[currentQuestionIndex];
+            
+            // Update Progress
+            document.getElementById('question-counter').innerText = `Soal ${currentQuestionIndex + 1}/${quizData.length}`;
+            document.getElementById('progress-bar').style.width = `${((currentQuestionIndex + 1) / quizData.length) * 100}%`;
+
+            // Setup Teks Bacaan
+            const readingContainer = document.getElementById('reading-text-container');
+            const readingText = document.getElementById('reading-text');
+            if (currentQ.text) {
+                readingText.innerText = `"${currentQ.text}"`;
+                readingContainer.classList.remove('hidden');
+            } else {
+                readingContainer.classList.add('hidden');
+            }
+
+            // Setup Pertanyaan
+            document.getElementById('question-text').innerText = currentQ.question;
+
+            // Setup Opsi Jawaban
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            
+            currentQ.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'quiz-option p-4 border-2 border-gray-200 rounded-xl text-gray-700 font-medium text-lg';
+                optionDiv.innerHTML = `
+                    <div class="flex items-center">
+                        <span class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center mr-3 font-bold text-gray-500">${String.fromCharCode(65 + index)}</span>
+                        ${option}
+                    </div>
+                `;
+                optionDiv.onclick = () => selectOption(index, optionDiv);
+                optionsContainer.appendChild(optionDiv);
+            });
+        }
+
+        // Fungsi Menangani Pemilihan Opsi
+        function selectOption(index, element) {
+            if (isAnswered) return; // Cegah ganti jawaban
+            
+            // Reset pemilihan sebelumnya
+            const allOptions = document.querySelectorAll('.quiz-option');
+            allOptions.forEach(opt => opt.classList.remove('selected'));
+            
+            // Tandai yang dipilih
+            element.classList.add('selected');
+            selectedOptionIndex = index;
+            
+            checkAnswer();
+        }
+
+        function checkAnswer() {
+            if (selectedOptionIndex === null) return;
+            isAnswered = true;
+
+            const currentQ = quizData[currentQuestionIndex];
+            const allOptions = document.querySelectorAll('.quiz-option');
+
+            // Tandai jawaban benar dan salah
+            allOptions.forEach((opt, idx) => {
+                // Hilangkan style hover agar tidak bingung
+                opt.classList.remove('hover:bg-gray-100');
+                
+                if (idx === currentQ.correctAnswer) {
+                    opt.classList.add('correct');
+                    // Tambahkan centang
+                    opt.innerHTML += '<span class="ml-auto text-2xl">✅</span>';
+                } else if (idx === selectedOptionIndex) {
+                    opt.classList.add('wrong');
+                    // Tambahkan silang
+                    opt.innerHTML += '<span class="ml-auto text-2xl">❌</span>';
+                } else {
+                    opt.style.opacity = '0.5';
+                }
+            });
+
+            // Hitung Skor
+            if (selectedOptionIndex === currentQ.correctAnswer) {
+                score += 10;
+            }
+
+            // Tampilkan tombol Next
+            document.getElementById('next-btn').classList.remove('hidden');
+        }
+
+        // Fungsi Lanjut ke Pertanyaan Berikutnya atau Selesai
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizData.length) {
+                renderQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // Fungsi Menampilkan Hasil Akhir
+        function showResult() {
+            document.getElementById('quiz-container').style.display = 'none';
+            const resultContainer = document.getElementById('result-container');
+            resultContainer.style.display = 'block';
+            
+            const finalScoreElem = document.getElementById('final-score');
+            finalScoreElem.innerText = score;
+
+            const iconElem = document.getElementById('result-icon');
+            const titleElem = document.getElementById('result-title');
+            const messageElem = document.getElementById('result-message');
+
+            if (score === 100) {
+                iconElem.innerText = "👑";
+                titleElem.innerText = "Sempurna, Detektif Master!";
+                messageElem.innerText = "Luar biasa! Kamu sudah menguasai analisis teks, ide pokok, dan cara meringkas dengan sangat baik.";
+                finalScoreElem.className = "font-bold text-4xl text-green-600";
+            } else if (score >= 70) {
+                iconElem.innerText = "🌟";
+                titleElem.innerText = "Kerja Bagus, Detektif!";
+                messageElem.innerText = "Kamu sudah memahami materi dengan baik. Terus berlatih agar menjadi Master!";
+                finalScoreElem.className = "font-bold text-4xl text-blue-600";
+            } else {
+                iconElem.innerText = "💪";
+                titleElem.innerText = "Terus Semangat Belajar!";
+                messageElem.innerText = "Jangan menyerah! Coba baca kembali materi di Ruang Pelatihan dan coba lagi kuisnya.";
+                finalScoreElem.className = "font-bold text-4xl text-yellow-600";
+            }
+        }
+    </script>
+</body>
+</html>
